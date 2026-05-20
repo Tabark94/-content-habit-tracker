@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content & Habit Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Tabark Kambals Tracker</h1>
+      <p>Track videos, platform performance, workouts, and habit consistency.</p>
+    </div>
+    <button id="exportDataBtn">Export Data</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="content">Content Tracker</button>
+    <button class="tab-btn" data-tab="workouts">Workout Tracker</button>
+    <button class="tab-btn" data-tab="dashboard">Dashboard</button>
+    <button class="tab-btn" data-tab="chat">Chat Assistant</button>
+  </nav>
+
+  <main>
+    <section id="content" class="tab-section active">
+      <div class="card">
+        <h2>Add Content Entry</h2>
+        <form id="contentForm" class="grid-form">
+          <input type="text" id="videoTitle" placeholder="Video Title" required />
+          <select id="platform" required>
+            <option value="">Platform</option>
+            <option>YouTube</option>
+            <option>YouTube Shorts</option>
+            <option>TikTok</option>
+            <option>Facebook</option>
+          </select>
+          <select id="contentType" required>
+            <option value="">Content Type</option>
+            <option>Long Form</option>
+            <option>Short Form</option>
+            <option>Reaction</option>
+            <option>Challenge</option>
+            <option>Educational</option>
+            <option>Vlog</option>
+          </select>
+          <input type="date" id="datePosted" required />
+          <input type="number" id="views7" placeholder="Views - 7 Days" />
+          <input type="number" id="views14" placeholder="Views - 14 Days" />
+          <input type="number" id="views30" placeholder="Views - 1 Month" />
+          <input type="number" id="views60" placeholder="Views - 2 Months" />
+          <input type="number" id="views90" placeholder="Views - 3 Months" />
+          <input type="number" id="views180" placeholder="Views - 6 Months" />
+          <input type="number" id="views365" placeholder="Views - 1 Year" />
+          <input type="number" id="likes" placeholder="Likes" />
+          <input type="number" id="comments" placeholder="Comments" />
+          <input type="number" id="shares" placeholder="Shares" />
+          <input type="text" id="contentNotes" placeholder="Notes" />
+          <button type="submit" id="contentFormSubmit">Add Content</button>
+          <button type="button" id="contentCancelBtn" class="secondary-btn hidden">Cancel</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Content Log</h2>
+        <div class="filters">
+          <select id="platformFilter">
+            <option value="All">All Platforms</option>
+            <option>YouTube</option>
+            <option>YouTube Shorts</option>
+            <option>TikTok</option>
+            <option>Facebook</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th><th>Platform</th><th>Type</th><th>Date</th>
+                <th>7D</th><th>14D</th><th>1M</th><th>2M</th><th>3M</th><th>6M</th><th>1Y</th>
+                <th>Likes</th><th>Comments</th><th>Shares</th><th>Notes</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="contentTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="workouts" class="tab-section">
+      <div class="card">
+        <h2>Add Workout Entry</h2>
+        <form id="workoutForm" class="grid-form">
+          <input type="date" id="workoutDate" required />
+          <select id="workoutTemplate" required>
+            <option value="">Workout Template</option>
+            <option>Day 1 - Upper Chest & Shoulders</option>
+            <option>Day 2 - Back & Biceps</option>
+            <option>Day 3 - Legs & Core</option>
+            <option>Day 4 - At-Home Push/Core</option>
+            <option>Day 5 - Shoulders & Arms</option>
+            <option>Day 6 - Chest/Back Hypertrophy</option>
+            <option>Rest Day</option>
+            <option>Custom</option>
+          </select>
+          <div class="exercise-pool-row">
+            <select id="exercisePool">
+              <option value="">Add exercise from pool</option>
+            </select>
+            <button type="button" id="addExerciseFromPoolBtn" class="secondary-btn">Add</button>
+          </div>
+          <div id="workoutExerciseFields" class="exercise-grid hidden"></div>
+          <select id="workoutLocation">
+            <option>Gym</option>
+            <option>Home</option>
+            <option>Outdoor</option>
+          </select>
+          <textarea id="workoutNotes" placeholder="Optional notes about the workout"></textarea>
+          <select id="completed">
+            <option>Completed</option>
+            <option>Partial</option>
+            <option>Skipped</option>
+          </select>
+          <select id="energy">
+            <option>High Energy</option>
+            <option>Medium Energy</option>
+            <option>Low Energy</option>
+          </select>
+          <button type="submit" id="workoutFormSubmit">Add Workout</button>
+          <button type="button" id="workoutCancelBtn" class="secondary-btn hidden">Cancel</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Workout Log</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th><th>Template</th><th>Location</th><th>Details</th><th>Status</th><th>Energy</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="workoutTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="tab-section">
+      <div class="dashboard-grid">
+        <div class="metric-card"><h3>Total Videos</h3><p id="totalVideos">0</p></div>
+        <div class="metric-card"><h3>Total Workouts</h3><p id="totalWorkouts">0</p></div>
+        <div class="metric-card"><h3>Best Platform</h3><p id="bestPlatform">N/A</p></div>
+        <div class="metric-card"><h3>Workout Completion</h3><p id="completionRate">0%</p></div>
+      </div>
+
+      <div class="card">
+        <h2>Simple Review</h2>
+        <p id="reviewText">Add entries to generate a quick review.</p>
+      </div>
+
+      <div class="card">
+        <h2>Generate Period Review</h2>
+        <div class="button-row">
+          <button type="button" id="dailyReviewBtn">Daily</button>
+          <button type="button" id="weeklyReviewBtn">Weekly</button>
+          <button type="button" id="monthlyReviewBtn">Monthly</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Period Review</h2>
+        <p id="reviewScopeText">Choose daily, weekly, or monthly to see focused insights.</p>
+        <p id="periodReviewText">Generate a period review to see trend highlights and note analysis.</p>
+      </div>
+
+      <div class="card">
+        <h2>AI Suggestions</h2>
+        <p id="suggestionText">Suggestions will appear here after generating a review.</p>
+      </div>
+    </section>
+
+    <section id="chat" class="tab-section">
+      <div class="card chat-card">
+        <h2>Chat Assistant</h2>
+        <p>Ask about your videos, content ideas, and performance insights.</p>
+        <div id="chatHistory" class="chat-history"></div>
+        <form id="chatForm" class="chat-form">
+          <input type="text" id="chatInput" placeholder="Type your question here..." autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
